@@ -1,0 +1,71 @@
+THERION REVERSE WALL CONVERTER
+
+Účel:
+Převede všechny:
+
+    line wall -reverse on
+
+na běžné:
+
+    line wall
+
+se zachováním geometrie křivky.
+
+Princip:
+
+Therion ukládá Bézierovy segmenty ve tvaru:
+
+    P0
+    Hout0 Hin1 P1
+    Hout1 Hin2 P2
+    Hout2 Hin3 P3
+
+kde:
+
+    Pn     = vrchol křivky
+    Hout   = odchozí handle
+    Hin    = příchozí handle
+
+Po otočení směru vzniká:
+
+    P3
+    Hin3 Hout2 P2
+    Hin2 Hout1 P1
+    Hin1 Hout0 P0
+
+Tím zůstane geometrie křivky zachována
+a lze odstranit parametr:
+
+    -reverse on
+
+Skript:
+
+- hledá pouze "line wall -reverse on"
+- ostatních line se nedotýká
+- nemění scrapy
+- nemění area
+- nemění point
+- nemění border
+- nemění rock-border
+
+Výstup:
+
+vstup.txt
+
+↓
+
+vstup_reversed.txt
+
+Ověření:
+
+Algoritmus byl ověřen vizuální kontrolou
+v XTherionu na souboru pricne_rezy.txt.
+
+Poznámka:
+
+Skript zatím neprovádí:
+- slučování line wall
+- odstraňování duplicitních vrcholů
+- validaci smooth off
+
+Tyto funkce budou doplněny později.
